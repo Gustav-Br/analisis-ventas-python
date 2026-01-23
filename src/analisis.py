@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 # 1. Cargar datos del CSV
 
 
-def cargar_datos(archivo_csv="ventas.csv"):
+def cargar_datos(archivo_csv="data/ventas.csv"):
     """
     Carga los datos de ventas desde un archivo CSV
 
@@ -19,6 +19,7 @@ def cargar_datos(archivo_csv="ventas.csv"):
     Returns:
         pd.DataFrame: DataFrame con los datos de ventas
     """
+
     try:
         df = pd.read_csv(archivo_csv)
         print(f"✓ Datos cargados exitosamente desde '{archivo_csv}'")
@@ -137,51 +138,6 @@ def producto_mas_vendido_y_mayor_ingresos(df):
         return None
 
 
-if __name__ == "__main__":
-    # Cargar los datos
-    df_ventas = cargar_datos("ventas.csv")
-
-    if df_ventas is not None:
-        # Mostrar información básica del DataFrame
-        print("\n" + "="*50)
-        print("Vista previa de los datos:")
-        print("="*50)
-        print(df_ventas.head())
-        print("\n" + "="*50)
-        print("Información del DataFrame:")
-        print("="*50)
-        print(df_ventas.info())
-
-        # Calcular y mostrar ventas por mes
-        ventas_mes = calcular_ventas_por_mes(df_ventas)
-        if ventas_mes is not None:
-            print("\n" + "="*50)
-            print("Ventas totales por mes:")
-            print("="*50)
-            print(ventas_mes.to_string(index=False))
-
-        # Determinar producto más vendido y con mayor ingresos
-        productos_analisis = producto_mas_vendido_y_mayor_ingresos(df_ventas)
-        if productos_analisis is not None:
-            print("\n" + "="*50)
-            print("Análisis de Productos:")
-            print("="*50)
-            print(f"\nProducto más vendido (por cantidad):")
-            print(
-                f"  - Producto: {productos_analisis['mas_vendido']['producto']}")
-            print(
-                f"  - Cantidad total: {productos_analisis['mas_vendido']['cantidad_total']} unidades")
-            print(
-                f"  - Ingresos: ${productos_analisis['mas_vendido']['ingresos']:.2f}")
-            print(f"\nProducto con mayor ingresos:")
-            print(
-                f"  - Producto: {productos_analisis['mayor_ingresos']['producto']}")
-            print(
-                f"  - Cantidad total: {productos_analisis['mayor_ingresos']['cantidad_total']} unidades")
-            print(
-                f"  - Ingresos: ${productos_analisis['mayor_ingresos']['ingresos']:.2f}")
-
-
 # 4. Graficar ventas por mes
 def graficar_ventas_por_mes(ventas_por_mes, guardar=True):
     """
@@ -215,10 +171,6 @@ def graficar_ventas_por_mes(ventas_por_mes, guardar=True):
     else:
         print("\n✓ Mostrando gráfico de ventas por mes")
         plt.show()
-
-
-# Graficar ventas por mes
-graficar_ventas_por_mes(ventas_mes)
 
 
 # Graficar top 5 productos por ingresos
@@ -365,9 +317,59 @@ def generar_informe_html(ventas_mes, productos_analisis):
     print("✓ Informe HTML generado: informe.html")
 
 
-img_mes = graficar_ventas_por_mes(ventas_mes)
-top_5 = top_5_productos_por_ingresos(df_ventas)
-img_top = graficar_top_5_productos(top_5)
+def ejecutar_analisis():
+    # Cargar los datos
+    df_ventas = cargar_datos()
 
-generar_informe_txt(ventas_mes, productos_analisis, top_5)
-generar_informe_html(ventas_mes, productos_analisis)
+    if df_ventas is not None:
+        # Mostrar información básica del DataFrame
+        print("\n" + "="*50)
+        print("Vista previa de los datos:")
+        print("="*50)
+        print(df_ventas.head())
+        print("\n" + "="*50)
+        print("Información del DataFrame:")
+        print("="*50)
+        print(df_ventas.info())
+
+        # Calcular y mostrar ventas por mes
+        ventas_mes = calcular_ventas_por_mes(df_ventas)
+        if ventas_mes is not None:
+            print("\n" + "="*50)
+            print("Ventas totales por mes:")
+            print("="*50)
+            print(ventas_mes.to_string(index=False))
+
+            # graficar_ventas_por_mes(ventas_mes)
+            img_mes = graficar_ventas_por_mes(ventas_mes)
+
+        # Determinar producto más vendido y con mayor ingresos
+        productos_analisis = producto_mas_vendido_y_mayor_ingresos(df_ventas)
+        if productos_analisis is not None:
+            print("\n" + "="*50)
+            print("Análisis de Productos:")
+            print("="*50)
+            print(f"\nProducto más vendido (por cantidad):")
+            print(
+                f"  - Producto: {productos_analisis['mas_vendido']['producto']}")
+            print(
+                f"  - Cantidad total: {productos_analisis['mas_vendido']['cantidad_total']} unidades")
+            print(
+                f"  - Ingresos: ${productos_analisis['mas_vendido']['ingresos']:.2f}")
+            print(f"\nProducto con mayor ingresos:")
+            print(
+                f"  - Producto: {productos_analisis['mayor_ingresos']['producto']}")
+            print(
+                f"  - Cantidad total: {productos_analisis['mayor_ingresos']['cantidad_total']} unidades")
+            print(
+                f"  - Ingresos: ${productos_analisis['mayor_ingresos']['ingresos']:.2f}")
+
+    top_5 = top_5_productos_por_ingresos(df_ventas)
+    img_top = graficar_top_5_productos(top_5)
+
+    generar_informe_txt(ventas_mes, productos_analisis, top_5)
+    generar_informe_html(ventas_mes, productos_analisis)
+
+
+if __name__ == "__main__":
+    ejecutar_analisis()
