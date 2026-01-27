@@ -6,8 +6,8 @@ Script para analizar datos de ventas desde un archivo CSV
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# 1. Cargar datos del CSV
 
+# 1. Cargar datos del CSV
 
 def cargar_datos(archivo_csv="data/ventas.csv"):
     """
@@ -163,14 +163,13 @@ def graficar_ventas_por_mes(ventas_por_mes, guardar=True):
     plt.grid(True)
     plt.tight_layout()
 
-    ruta = "ventas_por_mes.png"
+    ruta = "outputs/ventas_por_mes.png"
     if guardar:
         plt.savefig(ruta)
-        plt.close()
-        return ruta
-    else:
-        print("\n✓ Mostrando gráfico de ventas por mes")
-        plt.show()
+        print(f"✓ Gráfico guardado: {ruta}")
+
+    plt.show()
+    return ruta
 
 
 # Graficar top 5 productos por ingresos
@@ -219,18 +218,17 @@ def graficar_top_5_productos(top_5, guardar=True):
     plt.xticks(rotation=30)
     plt.tight_layout()
 
-    ruta = "top_5_productos.png"
+    ruta = "outputs/top_5_productos.png"
     if guardar:
         plt.savefig(ruta)
-        plt.close()
-        return ruta
-    else:
-        print("\n✓ Mostrando gráfico Top 5 de productos por ingresos")
-        plt.show()
+        print(f"✓ Gráfico guardado: {ruta}")
+
+    plt.show()
+    return ruta
 
 
 def generar_informe_txt(ventas_mes, productos_analisis, top_5):
-    with open("informe.txt", "w", encoding="utf-8") as f:
+    with open("reports/informe.txt", "w", encoding="utf-8") as f:
         f.write("INFORME DE ANÁLISIS DE VENTAS\n")
         f.write("=" * 40 + "\n\n")
 
@@ -256,7 +254,7 @@ def generar_informe_txt(ventas_mes, productos_analisis, top_5):
         for _, row in top_5.iterrows():
             f.write(f"- {row['producto']}: ${row['venta_total']:.2f}\n")
 
-    print("✓ Informe TXT generado: informe.txt")
+    print("\n✓ Informe TXT generado en la carpeta 'reports/': informe.txt")
 
 
 def generar_informe_html(ventas_mes, productos_analisis):
@@ -311,10 +309,10 @@ def generar_informe_html(ventas_mes, productos_analisis):
     </html>
     """
 
-    with open("informe.html", "w", encoding="utf-8") as f:
+    with open("reports/informe.html", "w", encoding="utf-8") as f:
         f.write(html)
 
-    print("✓ Informe HTML generado: informe.html")
+    print("✓ Informe HTML generado en la carpeta 'reports/': informe.html")
 
 
 def ejecutar_analisis():
@@ -340,9 +338,6 @@ def ejecutar_analisis():
             print("="*50)
             print(ventas_mes.to_string(index=False))
 
-            # graficar_ventas_por_mes(ventas_mes)
-            img_mes = graficar_ventas_por_mes(ventas_mes)
-
         # Determinar producto más vendido y con mayor ingresos
         productos_analisis = producto_mas_vendido_y_mayor_ingresos(df_ventas)
         if productos_analisis is not None:
@@ -364,6 +359,12 @@ def ejecutar_analisis():
             print(
                 f"  - Ingresos: ${productos_analisis['mayor_ingresos']['ingresos']:.2f}")
 
+    print("\n" + "="*50)
+    print("Generando gráficos...")
+    print("="*50)
+
+    # graficar_ventas_por_mes(ventas_mes)
+    img_mes = graficar_ventas_por_mes(ventas_mes)
     top_5 = top_5_productos_por_ingresos(df_ventas)
     img_top = graficar_top_5_productos(top_5)
 

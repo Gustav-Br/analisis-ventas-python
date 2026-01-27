@@ -18,3 +18,11 @@ pip install -r requirements.txt
 python main.py
 ```
 
+## Resultados
+
+Al ejecutar el proyecto se generan los siguientes archivos:
+
+- `reports/informe.txt`
+- `reports/informe.html`
+
+Los informes contienen el resumen del análisis de ventas.
